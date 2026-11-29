@@ -279,11 +279,35 @@ def validate_repository(root: Path) -> list[str]:
             )
     executable = sum(plan.fields.get("execution") == "phased" for plan in plans)
     index_path = wiki / "index.md"
-    if index_path.exists():
+    if not index_path.exists():
+        errors.append(".wiki/index.md: missing prioritized portfolio index")
+    else:
         index = index_path.read_text(encoding="utf-8")
         count = re.search(r"contains (\d+) executable plans?", index)
         if count and int(count.group(1)) != executable:
             errors.append(f".wiki/index.md: portfolio count does not match {executable} executable plans")
+        ranks: list[int] = []
+        ranked_paths: list[Path] = []
+        in_table = False
+        for line in index.splitlines():
+            if re.match(r"^\|\s*Order\s*\|\s*Plan\s*\|", line, re.IGNORECASE):
+                in_table = True
+                continue
+            if not in_table:
+                continue
+            if not line.startswith("|"):
+                in_table = False
+                continue
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if len(cells) < 2 or not cells[0].isdigit():
+                continue
+            link = re.search(r"\[[^]]+\]\(([^)]+\.md)(?:#[^)]*)?\)", cells[1])
+            if link:
+                ranks.append(int(cells[0]))
+                ranked_paths.append((wiki / link[1]).resolve())
+        expected_paths = {plan.path.resolve() for plan in plans if plan.fields.get("execution") == "phased"}
+        if ranks != list(range(1, executable + 1)) or len(ranked_paths) != len(set(ranked_paths)) or set(ranked_paths) != expected_paths:
+            errors.append(".wiki/index.md: prioritized Order | Plan table must rank every executable plan exactly once, from 1")
     return sorted(errors)
 
 

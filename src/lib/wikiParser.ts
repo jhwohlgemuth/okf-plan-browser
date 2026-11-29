@@ -1,6 +1,7 @@
 import yaml from 'js-yaml';
 import { validateFrontmatter } from './frontmatter';
 import { isEpic } from './planKind';
+import { parsePriorityIndex } from './priorityIndex';
 import type {
   Frontmatter, Section, Phase, PhaseStatus, PlanStatus,
   PlanDependency, ParsedPlan,
@@ -187,7 +188,7 @@ const MAX_DEPTH = 6;
 
 export const isViewableAsset = (path: string) => /\.(?:png|jpe?g|gif|webp|avif|bmp|svg|ico|pdf|pikchr)$/i.test(path);
 export type WikiAsset = { path: string; file?: File };
-type ParseResult = { plans: ParsedPlan[]; errors: Array<{ name: string; error: string }>; assets?: WikiAsset[] };
+type ParseResult = { plans: ParsedPlan[]; errors: Array<{ name: string; error: string }>; assets?: WikiAsset[]; priorityOrder?: string[] };
 
 export async function parseWikiFolder(
   handle: FileSystemDirectoryHandle,
@@ -252,6 +253,7 @@ export async function parseWikiTexts(
     const parts = f.path.split(/[/\\]/);
     return f.path.toLowerCase().endsWith('.md') && !parts.some(p => SKIP_DIRS.has(p));
   });
+  result.priorityOrder = parsePriorityIndex(md.find(f => f.path === 'index.md')?.text ?? '');
   let done = 0;
   report?.(0, md.length);
   for (const { path, text } of md) {

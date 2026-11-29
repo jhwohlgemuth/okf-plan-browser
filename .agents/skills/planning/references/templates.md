@@ -15,6 +15,19 @@
 
 When moving `some-plan.md` to `some-plan/index.md`, update inbound links and index, network, and lane references. Link from `index.md` to `notes.md` or `_assets/image.png` with paths relative to `index.md`.
 
+## Prioritized portfolio index
+
+Keep every active executable plan in this root index table, ranked once in recommended execution order. Update ranks after additions, retirement, or dependency changes. Coordination Epics may be linked elsewhere in the index.
+
+```markdown
+# Executable plans
+
+| Order | Plan | Outcome |
+|---|---|---|
+| 1 | [First plan](first-plan.md) | Remaining outcome |
+| 2 | [Second plan](second-plan/index.md) | Remaining outcome |
+```
+
 ## Executable plan metadata
 
 ```yaml

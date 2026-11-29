@@ -340,8 +340,11 @@ DEMO_PLANS.push(galleryPlan);
 registerAssetFiles(DEMO_GALLERY_ID, DEMO_GALLERY_ASSETS);
 
 export const DEMO_REPOS = [
-  { id: 'acorn-core', label: 'acorn-core', color: '#61afef' as const, planCount: 3 },
-  { id: 'acorn-cli',  label: 'acorn-cli',  color: '#98c379' as const, planCount: 1 },
-  { id: 'acorn-ui',  label: 'acorn-ui',   color: '#e5c07b' as const, planCount: 2 },
+  { id: 'acorn-core', label: 'acorn-core', color: '#61afef' as const, planCount: 3,
+    priorityOrder: ['api-versioning-strategy.md', 'schema-contract-freeze.md', 'telemetry-pipeline.md'] },
+  { id: 'acorn-cli',  label: 'acorn-cli',  color: '#98c379' as const, planCount: 1,
+    priorityOrder: ['cli-consumer-audit.md'] },
+  { id: 'acorn-ui',  label: 'acorn-ui',   color: '#e5c07b' as const, planCount: 2,
+    priorityOrder: ['design-token-migration.md', 'storybook-visual-regression.md'] },
   { id: DEMO_GALLERY_ID, label: 'demo-gallery', color: '#56b6c2' as const, planCount: 1, assets: DEMO_GALLERY_PATHS },
 ];

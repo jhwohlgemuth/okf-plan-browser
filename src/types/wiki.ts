@@ -76,6 +76,7 @@ export interface WikiRepo {
   color:     RepoColor;
   planCount: number;
   assets?:   string[];     // image, PDF, and diagram paths relative to .wiki
+  priorityOrder?: string[]; // ranked plan entrypoints from the root index
   remote?:   RemoteWikiRef;
 }
 

@@ -7,6 +7,7 @@ import { Toaster }       from '@/components/ui/toaster';
 
 const HomePage      = lazy(() => import('@/pages/HomePage').then(m => ({ default: m.HomePage })));
 const PortfolioPage = lazy(() => import('@/pages/PortfolioPage').then(m => ({ default: m.PortfolioPage })));
+const PrioritiesPage = lazy(() => import('@/pages/PrioritiesPage').then(m => ({ default: m.PrioritiesPage })));
 const PhasesPage    = lazy(() => import('@/pages/PhasesPage').then(m => ({ default: m.PhasesPage })));
 const GraphPage     = lazy(() => import('@/pages/GraphPage').then(m => ({ default: m.GraphPage })));
 const SearchPage    = lazy(() => import('@/pages/SearchPage').then(m => ({ default: m.SearchPage })));
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Navigate to="/home" replace />} />
           <Route path="home"      element={<HomePage />} />
+          <Route path="priorities" element={<PrioritiesPage />} />
           <Route path="portfolio" element={<PortfolioPage />} />
           <Route path="phases"    element={<PhasesPage />} />
           <Route path="graph"     element={<GraphPage />} />

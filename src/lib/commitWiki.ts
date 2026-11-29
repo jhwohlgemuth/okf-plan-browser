@@ -16,6 +16,7 @@ export type Parsed = {
   errors: Array<{ name: string; error: string }>;
   assets?: WikiAsset[];
   nativeRoot?: string;
+  priorityOrder?: string[];
 };
 
 type WikiSource = { remote?: RemoteWikiRef; label?: string; refresh?: boolean };
@@ -38,7 +39,7 @@ function isCurrentWikiOperation(project: string, generation: number): boolean {
 
 function applyWiki(
   project: string,
-  { plans, errors, assets = [], nativeRoot }: Parsed,
+  { plans, errors, assets = [], nativeRoot, priorityOrder = [] }: Parsed,
   source?: WikiSource,
 ): LoadResult {
   if (errors.length) {
@@ -57,6 +58,7 @@ function applyWiki(
     color:     (existing?.color ?? repoColor(store.repos.length)) as WikiRepo['color'],
     planCount: plans.length,
     assets:    assets.map(asset => asset.path),
+    priorityOrder,
     remote:    source?.remote ?? existing?.remote,
   };
   const warns: ParseWarning[] = [

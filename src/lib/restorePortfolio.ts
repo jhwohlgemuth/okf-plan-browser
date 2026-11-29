@@ -25,6 +25,7 @@ export function restorePortfolio(value: unknown): { plans: ParsedPlan[]; repos: 
     if (repos.some(repo => repo.id === id)) continue;
     ids.set(r.id, id);
     repos.push({ id, remote, label: typeof r.label === 'string' ? r.label : r.id,
+      priorityOrder: Array.isArray(r.priorityOrder) ? r.priorityOrder.filter((path): path is string => typeof path === 'string' && !path.includes('..')) : [],
       assets: Array.isArray(r.assets) ? r.assets.filter((path): path is string => typeof path === 'string' && !path.includes('..')) : [],
       uuid: typeof r.uuid === 'string' ? r.uuid : newUuid(), color: typeof r.color === 'string' && /^#[a-f0-9]{6}$/i.test(r.color) ? r.color as WikiRepo['color'] : '#61afef', planCount: 0 });
   }

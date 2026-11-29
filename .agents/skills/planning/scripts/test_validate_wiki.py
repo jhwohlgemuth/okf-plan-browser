@@ -90,7 +90,9 @@ class ValidatorTests(unittest.TestCase):
         (wiki / "coordination.md").write_text(COORDINATION, encoding="utf-8")
         (wiki / "index.md").write_text(
             "The portfolio contains 1 executable plan and one coordination record.\n"
-            "[Example](features/example.md)\n[Coordination](coordination.md)\n",
+            "| Order | Plan | Outcome |\n|---|---|---|\n"
+            "| 1 | [Example](features/example.md) | Example |\n"
+            "[Coordination](coordination.md)\n",
             encoding="utf-8",
         )
         membership = "[Example](features/example.md)\n[Coordination](coordination.md)\n"
@@ -191,6 +193,12 @@ class ValidatorTests(unittest.TestCase):
         index = root / ".wiki" / "index.md"
         index.write_text(index.read_text(encoding="utf-8").replace("contains 1 executable", "contains 2 executable"), encoding="utf-8")
         self.assertTrue(any("portfolio count" in error for error in validate_repository(root)))
+
+    def test_missing_ranked_plan_is_rejected(self) -> None:
+        root = self._repository()
+        index = root / ".wiki" / "index.md"
+        index.write_text(index.read_text(encoding="utf-8").replace("| 1 | [Example](features/example.md) | Example |\n", ""), encoding="utf-8")
+        self.assertTrue(any("prioritized Order | Plan table" in error for error in validate_repository(root)))
 
     def test_unresolved_write_set_is_rejected(self) -> None:
         root = self._repository(PLAN.replace("`example.txt`", "TBD"))

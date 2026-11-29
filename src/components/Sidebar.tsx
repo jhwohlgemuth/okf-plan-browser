@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import type { Ref } from 'react';
 import {
-  Home, LayoutGrid, Layers, Share2, Search, Settings, AlertTriangle, Info, RefreshCw,
+  Home, LayoutGrid, ListOrdered, Layers, Share2, Search, Settings, AlertTriangle, Info, RefreshCw,
   PanelLeftClose, PanelLeftOpen, BookOpenCheck, Download, X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -12,6 +12,7 @@ import { formatPlanCounts } from '@/lib/planKind';
 
 const NAV = [
   { to: '/home',      icon: Home,        label: 'Home' },
+  { to: '/priorities', icon: ListOrdered, label: 'Priorities' },
   { to: '/portfolio', icon: LayoutGrid,  label: 'Portfolio' },
   { to: '/phases',    icon: Layers,      label: 'Phase Tracker' },
   { to: '/graph',     icon: Share2,      label: 'Dependency Graph' },
