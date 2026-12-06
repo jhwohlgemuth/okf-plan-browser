@@ -376,7 +376,12 @@ test('search options also apply to image and PDF paths', async ({ page }) => {
 test('selected search tags use a canonical URL and survive reload and history', async ({ page }) => {
   const revealTags = async () => {
     const show = page.getByRole('button', { name: 'Show tags' });
-    if (await show.isVisible()) await show.click();
+    if (page.viewportSize()!.width <= 640) {
+      await expect(show).toBeVisible();
+      await show.click();
+    } else {
+      await expect(page.getByRole('button', { name: 'Hide tags' })).toBeVisible();
+    }
   };
   await page.goto('/home');
   await importPortfolio(page, 'Tagged portfolio', [

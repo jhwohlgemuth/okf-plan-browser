@@ -163,7 +163,7 @@ test('graph search, local controls, preview, and URL state work together', async
 
   await page.getByRole('button', { name: 'Clear graph search' }).click();
   await expect.poll(() => new URL(page.url()).searchParams.get('gq')).toBeNull();
-  await expect(graph.locator('[role="button"]')).toHaveCount(7);
+  await expect(graph.locator('[role="button"]')).toHaveCount(8);
   await page.getByLabel('Neighborhood focus').selectOption('1');
   await expect.poll(() => new URL(page.url()).searchParams.get('ghops')).toBe('1');
   await expect(graph.locator('[role="button"][opacity="0.16"]').first()).toBeVisible();
