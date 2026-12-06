@@ -149,6 +149,44 @@ JSON dashboard definition committed to the repo. Import instructions in README.
 `,
   },
   {
+    repo: 'acorn-core',
+    name: 'event-retention-policy.md',
+    md: `---
+type: Plan
+title: "Define Event Retention Policy"
+description: "Set retention periods and cleanup rules for telemetry events before the internal metrics rollout."
+created: "2026-09-18"
+updated: "2026-10-08"
+difficulty: easy
+impact: medium
+package: [acorn-core]
+tags: [telemetry, retention, operations]
+status: ready
+priority: low
+execution: phased
+phase_budget_hours: 5
+---
+
+# Goal
+Keep telemetry data useful for debugging while limiting local storage growth. Document how long raw events and aggregate metrics are retained.
+
+# Current evidence
+- The telemetry pipeline buffers structured events locally but has no cleanup schedule yet.
+- Operators need a predictable storage budget before enabling the aggregator.
+
+## PA-14 Choose retention windows
+**Status:** ready
+Agree on retention periods for raw events and rolled-up metrics with the operations team.
+
+## PA-15 Add cleanup job
+**Status:** planned
+Remove expired events on a scheduled interval and record cleanup counts in the metrics endpoint.
+
+# Dependencies and stop gates
+- [Telemetry pipeline](./telemetry-pipeline.md) defines the event storage format.
+`,
+  },
+  {
     repo: 'acorn-cli',
     name: 'cli-consumer-audit.md',
     md: `---
@@ -340,8 +378,8 @@ DEMO_PLANS.push(galleryPlan);
 registerAssetFiles(DEMO_GALLERY_ID, DEMO_GALLERY_ASSETS);
 
 export const DEMO_REPOS = [
-  { id: 'acorn-core', label: 'acorn-core', color: '#61afef' as const, planCount: 3,
-    priorityOrder: ['api-versioning-strategy.md', 'schema-contract-freeze.md', 'telemetry-pipeline.md'] },
+  { id: 'acorn-core', label: 'acorn-core', color: '#61afef' as const, planCount: 4,
+    priorityOrder: ['api-versioning-strategy.md', 'schema-contract-freeze.md', 'telemetry-pipeline.md', 'event-retention-policy.md'] },
   { id: 'acorn-cli',  label: 'acorn-cli',  color: '#98c379' as const, planCount: 1,
     priorityOrder: ['cli-consumer-audit.md'] },
   { id: 'acorn-ui',  label: 'acorn-ui',   color: '#e5c07b' as const, planCount: 2,
